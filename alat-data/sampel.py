@@ -7,7 +7,7 @@ label yang sudah dibuat tetap cocok. Perintah ini hanya menambah sampai jumlahny
 import argparse
 import hashlib
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import berkas
@@ -26,14 +26,25 @@ def _tanpa_kembar(lama, calon):
 
 def sampel_acak(lama, bersih, jumlah, seed):
     ada = {b["id"] for b in lama}
-    calon = _tanpa_kembar(lama, _acak(seed, [b for b in bersih if b["id"] not in ada]))
     terisi = Counter(b["isu"] for b in lama if b["asal"] == "acak")
-    tambahan = []
-    for b in calon:
-        if terisi[b["isu"]] < jumlah:
-            terisi[b["isu"]] += 1
-            tambahan.append({**b, "asal": "acak"})
-    return lama + tambahan
+    per_isu = defaultdict(list)
+    for b in _acak(seed, [b for b in bersih if b["id"] not in ada]):
+        per_isu[b["isu"]].append(b)
+
+    # Pemeriksaan kembar lambat pada puluhan ribu komentar, jadi calonnya diambil
+    # secukupnya dulu dan ditambah hanya jika masih kurang.
+    banyak = 2 * jumlah
+    while True:
+        dipakai = [b for daftar in per_isu.values() for b in daftar[:banyak]]
+        jumlah_kini = terisi.copy()
+        tambahan = []
+        for b in _tanpa_kembar(lama, _acak(seed, dipakai)):
+            if jumlah_kini[b["isu"]] < jumlah:
+                jumlah_kini[b["isu"]] += 1
+                tambahan.append({**b, "asal": "acak"})
+        if all(jumlah_kini[i] >= jumlah or len(d) <= banyak for i, d in per_isu.items()):
+            return lama + tambahan
+        banyak *= 2
 
 
 def sampel_kata_kunci(lama, bersih, kata, isu, jumlah, seed, isu_uji):

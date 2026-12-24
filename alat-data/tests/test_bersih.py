@@ -23,6 +23,8 @@ import bersih
         ("hubungi (021) 5550-1234 segera", "hubungi segera"),
         ("wa 81200001111 ya", "wa ya"),
         ("nik 3174000000000001 saya", "nik saya"),
+        ("setuju @  budi ya", "setuju ya"),
+        ("setuju @ \n budi ya", "setuju ya"),
         ("RT @orang_1: program ini bagus", "program ini bagus"),
         ("A &amp; B", "A & B"),
         ("081\u200b200001111 nomor", "nomor"),
