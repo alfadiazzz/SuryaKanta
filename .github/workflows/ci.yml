@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  penjaga-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: bash skrip/cek-berkas-data.sh
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pytest==9.1.1
+      - run: python -m pytest alat-data alat-label
+      - name: Tes ml
+        if: hashFiles('ml/**/test_*.py') != ''
+        run: |
+          if [ -f ml/requirements.txt ]; then pip install -r ml/requirements.txt; fi
+          python -m pytest ml
+
+  mesin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mesin
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run periksa-tipe
+      - run: npm test
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build web
+        if: hashFiles('web/package-lock.json') != ''
+        run: |
+          npm ci --prefix mesin
+          npm ci --prefix web
+          npm run build --prefix web
