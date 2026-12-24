@@ -1,0 +1,141 @@
+---
+import { ringkasan as r } from "../lib/aset.ts";
+import {
+  barisKappa,
+  barisLabel,
+  bulat,
+  desimal,
+  namaIsu,
+  tanggal,
+  tulisProporsi,
+  tulisRentang,
+} from "../lib/ringkasan.ts";
+---
+
+{
+  !r && (
+    <p>
+      Model aslinya belum diuji. Angka hasil pengujian, termasuk yang buruk, akan ditampilkan di sini
+      setelah pengujian selesai.
+    </p>
+  )
+}
+{
+  r && (
+    <>
+      <p>
+        Model diuji satu kali pada {tanggal(r.tanggal_uji)} dengan komentar tentang{" "}
+        {namaIsu(r.isu_uji)}, isu yang tidak dipakai saat melatihnya.
+      </p>
+      <p>
+        <strong>
+          {r.memenuhi_batas
+            ? "Kedua batas kelayakan terpenuhi."
+            : "Batas kelayakan belum terpenuhi. Karena itu versi ini disebut eksperimen."}
+        </strong>
+      </p>
+      <div class="tabel" tabindex="0" role="region" aria-label="Batas kelayakan">
+        <table>
+          <caption>Batas kelayakan</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ukuran</th>
+              <th scope="col">Batas</th>
+              <th scope="col">Hasil</th>
+              <th scope="col">Rentang 95%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Seharusnya rendah, tetapi diberi tinggi</th>
+              <td>paling banyak 5%</td>
+              <td>{tulisProporsi(r.rendah_jadi_tinggi)}</td>
+              <td>{tulisRentang(r.rendah_jadi_tinggi)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Diberi tinggi dan memang seharusnya tinggi</th>
+              <td>sedikitnya 80%</td>
+              <td>{tulisProporsi(r.presisi_tinggi)}</td>
+              <td>{tulisRentang(r.presisi_tinggi)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hasilnya tidak yakin untuk {tulisProporsi(r.tidak_yakin)} komentar uji.</p>
+
+      <div class="tabel" tabindex="0" role="region" aria-label="Ketepatan tiap label">
+        <table>
+          <caption>Ketepatan tiap label, dari 0 (buruk) sampai 1 (sempurna)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">Presisi</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1</th>
+              <th scope="col">Komentar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {barisLabel(r).map((b) => (
+              <tr>
+                <th scope="row">{b.nama}</th>
+                <td>{desimal(b.precision)}</td>
+                <td>{desimal(b.recall)}</td>
+                <td>{desimal(b.f1)}</td>
+                <td>{bulat(b.jumlah)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Presisi: dari yang ditandai model, berapa bagian yang benar. Recall: dari yang seharusnya
+        ditandai, berapa bagian yang ditemukan. F1 menggabungkan keduanya.
+      </p>
+
+      <div class="tabel" tabindex="0" role="region" aria-label="Konsistensi pelabelan">
+        <table>
+          <caption>Konsistensi pelabelan ulang</caption>
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">Kappa</th>
+              <th scope="col">Komentar dilabeli ulang</th>
+            </tr>
+          </thead>
+          <tbody>
+            {barisKappa(r).map((b) => (
+              <tr>
+                <th scope="row">{b.nama}</th>
+                <td>{desimal(b.nilai)}</td>
+                <td>{bulat(b.n)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tabel" tabindex="0" role="region" aria-label="Jumlah data">
+        <table>
+          <caption>Jumlah komentar berlabel</caption>
+          <thead>
+            <tr>
+              <th scope="col">Isu</th>
+              <th scope="col">Komentar</th>
+              <th scope="col">Dipakai untuk</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(r.jumlah).map(([isu, { total }]) => (
+              <tr>
+                <th scope="row">{namaIsu(isu)}</th>
+                <td>{bulat(total)}</td>
+                <td>{isu === r?.isu_uji ? "pengujian" : "pelatihan"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}

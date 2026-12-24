@@ -1,0 +1,179 @@
+:root {
+  --kabut: #dfe6ea;
+  --tinta: #13212b;
+  --laut: #17384c;
+  --putih: #ffffff;
+  --serang: #ffd23f;
+  --slogan: #8cc7f0;
+  --galat: #8a2c12;
+  --judul: "Funnel Display Variable", Verdana, sans-serif;
+  --isi: "Funnel Sans Variable", Verdana, sans-serif;
+  --tepi: clamp(20px, 5.6vw, 72px);
+  --lengkung: clamp(22px, 2.8vw, 36px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--kabut);
+  color: var(--tinta);
+  font: 400 1.125rem/1.5 var(--isi);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1440px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus,
+h1:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--judul);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lompat {
+  position: absolute;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 12px 18px;
+  background: var(--tinta);
+  color: var(--putih);
+  border-radius: 12px;
+  transform: translateY(-200%);
+}
+
+.lompat:focus {
+  transform: none;
+}
+
+.percobaan {
+  padding: 10px var(--tepi);
+  background: var(--tinta);
+  color: var(--putih);
+  font-size: 1rem;
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding: clamp(12px, 2vw, 24px) var(--tepi);
+}
+
+.nama {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 700 clamp(1.3rem, 2vw, 1.55rem)/1 var(--judul);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.eksperimen {
+  padding: 4px 12px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pindah {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.layar-sempit {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .layar-sempit {
+    display: inline;
+  }
+  .layar-lebar {
+    display: none;
+  }
+}
+
+.kaki {
+  padding: 28px var(--tepi) 34px;
+  font-size: 1rem;
+}

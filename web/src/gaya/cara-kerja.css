@@ -1,0 +1,131 @@
+.awal {
+  padding: clamp(16px, 3vw, 40px) var(--tepi) clamp(40px, 5vw, 72px);
+}
+
+.awal h1 {
+  font-size: clamp(2.7rem, 8vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.awal p {
+  max-width: 30em;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px clamp(32px, 6vw, 88px);
+  padding: clamp(36px, 5vw, 68px) var(--tepi);
+}
+
+.bab.terang {
+  border-radius: clamp(28px, 3.8vw, 48px);
+  background: var(--putih);
+}
+
+.bab.gelap {
+  border-radius: clamp(28px, 3.8vw, 48px);
+  background: var(--laut);
+  color: var(--putih);
+}
+
+.gelap :focus-visible {
+  outline-color: var(--putih);
+}
+
+.bab h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+.bab h3 {
+  margin-top: 1.6em;
+  font-size: 1.35rem;
+}
+
+.bab-isi {
+  max-width: 44em;
+}
+
+.bab-isi > * + * {
+  margin-top: 1em;
+}
+
+.bab-isi li + li {
+  margin-top: 0.7em;
+}
+
+.bab-isi ul,
+.bab-isi ol {
+  padding-left: 1.3em;
+}
+
+.ciri div + div {
+  margin-top: 20px;
+}
+
+.ciri dt {
+  display: inline;
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+  font: 700 1.25rem/1.5 var(--judul);
+  background: var(--warna);
+}
+
+.ciri dt.polos {
+  padding-inline: 0;
+}
+
+.ciri dd {
+  margin-top: 4px;
+}
+
+.serang {
+  --warna: var(--serang);
+}
+
+.slogan {
+  --warna: var(--slogan);
+}
+
+.tabel {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid #9dadb7;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 2px solid currentColor;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .bab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

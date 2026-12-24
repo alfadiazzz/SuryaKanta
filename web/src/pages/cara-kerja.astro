@@ -1,0 +1,136 @@
+---
+import Dasar from "../komponen/Dasar.astro";
+import HasilUji from "../komponen/HasilUji.astro";
+import "../gaya/cara-kerja.css";
+---
+
+<Dasar
+  judul="Cara kerja & keterbatasan | Suryakanta"
+  deskripsi="Apa yang dilihat Suryakanta dari sebuah komentar, seberapa sering ia salah, dan apa yang tidak bisa diketahuinya."
+  tautan={{ href: "/", panjang: "Periksa komentar", pendek: "Periksa komentar" }}
+>
+  <section class="awal">
+    <h1>Cara kerja &amp; keterbatasan</h1>
+    <p>
+      Suryakanta berarti kaca pembesar. Alat ini mencari pola kata yang sering dikaitkan dengan buzzer
+      pemerintah. Ia tidak bisa mengetahui siapa yang menulis komentarnya.
+    </p>
+  </section>
+
+  <section class="bab gelap">
+    <h2>Keterbatasan</h2>
+    <div class="bab-isi">
+      <ul>
+        <li>Alat ini tidak tahu siapa penulisnya, apakah ia dibayar, atau apakah akunnya asli.</li>
+        <li>Pendukung yang tulus bisa mendapat hasil sedang atau tinggi.</li>
+        <li>Sindiran sering salah dibaca, karena kata-katanya terdengar seperti pujian.</li>
+        <li>
+          Hanya pola buzzer pemerintah yang dikenali. Buzzer dari pihak lain juga ada, tetapi data dan
+          label yang dipakai di sini tidak mencakupnya.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bab">
+    <h2>Yang dilihat dari komentar</h2>
+    <div class="bab-isi">
+      <p>
+        Ada empat hal. Yang pertama menentukan apakah alat ini bisa dipakai. Tiga lainnya adalah ciri
+        yang dicari.
+      </p>
+      <dl class="ciri">
+        <div>
+          <dt class="polos">Arah</dt>
+          <dd>Apakah komentarnya mendukung pemerintah pusat, mengkritik, atau tidak jelas.</dd>
+        </div>
+        <div>
+          <dt class="serang">Menyerang pengkritik</dt>
+          <dd>Merendahkan orangnya, bukan membantah isi kritiknya.</dd>
+        </div>
+        <div>
+          <dt class="slogan">Slogan atau ajakan</dt>
+          <dd>Tagar kampanye, yel, atau ajakan mendukung. Tagar topik biasa tidak dihitung.</dd>
+        </div>
+        <div>
+          <dt class="polos">Pujian tanpa contoh</dt>
+          <dd>Memuji tanpa pengalaman, contoh, atau data.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bab terang">
+    <h2>Cara menentukan hasil</h2>
+    <div class="bab-isi">
+      <p>Aturan ini diperiksa berurutan dan berhenti pada yang pertama cocok.</p>
+      <ol>
+        <li>
+          Kurang dari 5 kata, lebih dari separuh katanya tidak dikenal, atau arahnya meragukan:{" "}
+          <strong>tidak yakin</strong>.
+        </li>
+        <li>Mengkritik pemerintah: <strong>di luar lingkup</strong>.</li>
+        <li>Netral: <strong>tidak terlihat pola pro-pemerintah</strong>.</li>
+        <li>
+          Mendukung, menyerang pengkritik, dan punya sedikitnya satu ciri lain:{" "}
+          <strong>kemiripan tinggi</strong>.
+        </li>
+        <li>
+          Mendukung, dan menyerang pengkritik atau memakai slogan: <strong>kemiripan sedang</strong>.
+        </li>
+        <li>
+          Mendukung tanpa kedua ciri itu: <strong>kemiripan rendah</strong>. Pujian saja tidak menaikkan
+          hasil, karena pendukung yang tulus sering menulis begitu.
+        </li>
+      </ol>
+      <p>
+        Kata yang disorot adalah kata yang paling mendorong model mengenali sebuah ciri. Semua
+        pemeriksaan berjalan di browser, dan komentarnya tidak dikirim atau disimpan.
+      </p>
+    </div>
+  </section>
+
+  <section class="bab">
+    <h2>Hasil pengujian</h2>
+    <div class="bab-isi"><HasilUji /></div>
+  </section>
+
+  <section class="bab terang">
+    <h2>Data dan pelabelan</h2>
+    <div class="bab-isi">
+      <p>
+        <strong>Semua label dibuat satu orang.</strong> Sebagian komentar dilabeli ulang untuk mengecek konsistensi,
+        tetapi cara ini tidak bisa mengungkap bias pribadi pelabelnya.
+      </p>
+      <p>Komentar yang dipakai membahas empat isu dan berasal dari kumpulan data berikut.</p>
+      <ul>
+        <li>
+          Makan Bergizi Gratis: <a href="https://data.mendeley.com/datasets/7r56h6xtdj">Mendeley Data</a>,
+          CC BY 4.0 untuk materi buatan penyusunnya.
+        </li>
+        <li>
+          Ibu Kota Nusantara: <a
+            href="https://www.kaggle.com/datasets/najmarafifah/analisis-sentimen-komentar-tiktok-progres-ikn"
+            >najmarafifah di Kaggle</a
+          >, CC0.
+        </li>
+        <li>
+          Efisiensi anggaran: <a
+            href="https://www.kaggle.com/datasets/jocelyndumlao/budget-efficiency-in-indonesia"
+            >jocelyndumlao di Kaggle</a
+          >, CC BY 4.0 di sumber aslinya.
+        </li>
+        <li>
+          Koperasi Desa Merah Putih: <a
+            href="https://www.kaggle.com/datasets/alfathmiftahurrizky/koperasi-desa-merah-putih-sentiment-labeled"
+            >alfathmiftahurrizky di Kaggle</a
+          >, ODbL untuk susunan datanya.
+        </li>
+      </ul>
+      <p>
+        Lisensi itu diberikan oleh pengunggah data, bukan oleh penulis komentar. Karena itu teks
+        komentarnya tidak kami terbitkan, dan nama akunnya dihapus.
+      </p>
+    </div>
+  </section>
+</Dasar>

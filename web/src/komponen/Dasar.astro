@@ -1,0 +1,60 @@
+---
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
+import fonJudul from "@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url";
+import fonIsi from "@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url";
+import "../gaya/dasar.css";
+import Logo from "./Logo.astro";
+import { mode, percobaan } from "../lib/aset.ts";
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  tautan: { href: string; panjang: string; pendek: string };
+}
+const { judul, deskripsi, tautan } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    <meta name="theme-color" content="#dfe6ea" />
+    {percobaan && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fonJudul} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonIsi} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <header>
+    {
+      percobaan && (
+        <p class="percobaan">
+          Versi percobaan. Modelnya dibuat dari data karangan, jadi hasilnya belum berarti apa-apa.
+        </p>
+      )
+    }
+    <div class="kepala">
+      <a class="nama" href="/" aria-label="Suryakanta, halaman pemeriksa">
+        <Logo />
+        Suryakanta
+      </a>
+      {mode === "eksperimen" && <p class="eksperimen">Versi eksperimen</p>}
+      <a class="pindah" href={tautan.href}>
+        <span class="layar-lebar">{tautan.panjang}</span>
+        <span class="layar-sempit">{tautan.pendek}</span>
+      </a>
+    </div>
+    </header>
+    <main id="isi" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="kaki">
+      Proyek independen. Tidak terkait dengan pemerintah atau platform lain bernama Suryakanta.
+    </footer>
+  </body>
+</html>
