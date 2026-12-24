@@ -1,0 +1,167 @@
+{
+  "versi": "karangan-1",
+  "tanggal_uji": "2026-12-24T17:40:09+00:00",
+  "mode": "eksperimen",
+  "isu_uji": "isu_uji",
+  "jumlah": {
+    "isu_a": {
+      "total": 130,
+      "pro": 79,
+      "kontra": 35,
+      "netral": 16,
+      "serang": 55,
+      "slogan": 56,
+      "pujian": 64
+    },
+    "isu_b": {
+      "total": 130,
+      "pro": 65,
+      "kontra": 38,
+      "netral": 27,
+      "serang": 54,
+      "slogan": 61,
+      "pujian": 56
+    },
+    "isu_c": {
+      "total": 130,
+      "pro": 76,
+      "kontra": 30,
+      "netral": 24,
+      "serang": 51,
+      "slogan": 64,
+      "pujian": 56
+    },
+    "isu_uji": {
+      "total": 500,
+      "pro": 287,
+      "kontra": 129,
+      "netral": 84,
+      "serang": 241,
+      "slogan": 250,
+      "pujian": 215
+    }
+  },
+  "kappa": {
+    "arah": {
+      "nilai": 1.0,
+      "n": 224
+    },
+    "serang": {
+      "nilai": 1.0,
+      "n": 224
+    },
+    "slogan": {
+      "nilai": 1.0,
+      "n": 224
+    },
+    "pujian": {
+      "nilai": null,
+      "n": 224
+    }
+  },
+  "label": {
+    "arah": {
+      "kelas": {
+        "pro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 287
+        },
+        "kontra": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 129
+        },
+        "netral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 84
+        }
+      },
+      "macro_f1": 1.0
+    },
+    "serang": {
+      "kelas": {
+        "0": {
+          "precision": 0.9961538461538462,
+          "recall": 1.0,
+          "f1": 0.9980732177263969,
+          "jumlah": 259
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.995850622406639,
+          "f1": 0.997920997920998,
+          "jumlah": 241
+        }
+      },
+      "macro_f1": 0.9979971078236974
+    },
+    "slogan": {
+      "kelas": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 250
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 250
+        }
+      },
+      "macro_f1": 1.0
+    },
+    "pujian": {
+      "kelas": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 285
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 215
+        }
+      },
+      "macro_f1": 1.0
+    }
+  },
+  "sebab_tidak_yakin": {},
+  "rendah_jadi_tinggi": {
+    "k": 0,
+    "n": 67,
+    "nilai": 0.0,
+    "rentang": [
+      0.0,
+      0.053569654127096765
+    ]
+  },
+  "presisi_tinggi": {
+    "k": 62,
+    "n": 100,
+    "nilai": 0.62,
+    "rentang": [
+      0.5175,
+      0.7152
+    ]
+  },
+  "tidak_yakin": {
+    "k": 0,
+    "n": 500,
+    "nilai": 0.0,
+    "rentang": [
+      0.0,
+      0.007350610051907784
+    ]
+  },
+  "memenuhi_batas": false
+}

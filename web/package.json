@@ -1,0 +1,33 @@
+{
+  "name": "suryakanta-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "periksa-tipe": "astro check",
+    "test": "node --test \"tes/*.test.ts\"",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/funnel-display": "5.3.1",
+    "@fontsource-variable/funnel-sans": "5.3.1",
+    "astro": "7.5.3",
+    "suryakanta-mesin": "file:../mesin"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "^6.0.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

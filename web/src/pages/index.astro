@@ -1,0 +1,154 @@
+---
+import Dasar from "../komponen/Dasar.astro";
+import Logo from "../komponen/Logo.astro";
+import "../gaya/lensa.css";
+import "../gaya/awal.css";
+import { mode } from "../lib/aset.ts";
+import { ALASAN, JUDUL, PESAN, TAGLINE } from "../lib/teks.ts";
+
+// Pada mode eksperimen mesin tidak pernah memberi hasil "tinggi".
+const tingkat = mode === "eksperimen" ? "sedang" : "tinggi";
+const [bukanBukti, tulus] = PESAN[tingkat];
+
+const POLA = [
+  {
+    kutipan: "barisan sakit hati",
+    ciri: "serang",
+    nama: "Menyerang pengkritik",
+    isi: "Merendahkan orang yang mengkritik, bukan membahas isi kritiknya.",
+  },
+  {
+    kutipan: "#LanjutkanTerus",
+    ciri: "slogan",
+    nama: "Slogan atau ajakan",
+    isi: "Tagar kampanye, yel, atau ajakan mendukung. Tagar topik biasa tidak dihitung.",
+  },
+  {
+    kutipan: "Program ini luar biasa!",
+    nama: "Pujian tanpa contoh",
+    isi: "Memuji tanpa pengalaman, contoh, atau data. Pola ini sendirian tidak menaikkan tingkat kemiripan.",
+  },
+];
+
+const BATAS = [
+  {
+    nama: "Kadang jawabannya “tidak yakin”",
+    isi: "Terjadi jika komentar terlalu pendek, banyak katanya tidak dikenali, atau arahnya tidak jelas.",
+  },
+  {
+    nama: "Lemah membaca sindiran",
+    isi: "Pujian yang sebenarnya menyindir bisa terbaca sebagai dukungan.",
+  },
+  {
+    nama: "Hanya pola buzzer pemerintah",
+    isi: "Komentar yang mengkritik pemerintah dinyatakan di luar lingkup.",
+  },
+  {
+    nama: "Label dibuat satu orang",
+    isi: "Bias pribadi pelabelnya bisa ikut terbawa ke hasil.",
+  },
+];
+---
+
+<Dasar
+  judul="Suryakanta: lihat pola buzzer dalam komentar"
+  deskripsi="Tempel satu komentar media sosial dan lihat bagian yang mirip pola buzzer pemerintah, beserta alasannya."
+  tautan={{ href: "/cara-kerja", panjang: "Cara kerja & keterbatasan", pendek: "Cara kerja" }}
+>
+  <section class="sampul">
+    <h1>{TAGLINE}</h1>
+    <div class="ajakan">
+      <p class="ringkas">
+        Tempel satu komentar media sosial. Suryakanta menunjukkan bagian yang mirip pola buzzer
+        pemerintah, beserta alasannya.
+      </p>
+      <a class="tombol utama" href="/periksa">Periksa komentar</a>
+      <p class="pribadi">Komentar diperiksa di browser Anda. Tidak dikirim dan tidak disimpan.</p>
+    </div>
+    <div class="panggung" id="panggung-sampul">
+      <p class="karangan"><span class="tersembunyi">Contoh komentar karangan: </span>Program ini luar biasa! Yang kritik cuma <span class="rapat">barisan <mark data-ciri="serang">sakit hati</mark>.</span> #LanjutkanTerus</p>
+    </div>
+  </section>
+
+  <section class="pola">
+    <div class="baris kepala-pola">
+      <h2>Tiga pola yang dicari</h2>
+      <p>Yang dinilai hanya kalimat komentarnya. Akun dan nama penulis tidak diperiksa.</p>
+    </div>
+    <ul>
+      {
+        POLA.map(({ kutipan, ciri, nama, isi }) => (
+          <li class="baris">
+            <p class="kutipan-pola">{ciri ? <mark data-ciri={ciri}>{kutipan}</mark> : kutipan}</p>
+            <div>
+              <h3>{nama}</h3>
+              <p>{isi}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bukti">
+    <div>
+      <h2>Alasannya terlihat di kalimatnya</h2>
+      <p>
+        Bagian yang memicu pola ditandai langsung di komentar. Hasilnya ditulis dengan kata, tanpa
+        persentase atau skor.
+      </p>
+    </div>
+    <figure>
+      <figcaption>Komentar contoh, dikarang</figcaption>
+      <p class="komentar-contoh">
+        Programnya keren! <mark data-ciri="serang">Yang nyinyir cuma iri.</mark>{" "}
+        <mark data-ciri="slogan">Ayo kawal sampai tuntas</mark>{" "}
+        <mark data-ciri="slogan">#DukungProgramIni</mark>
+      </p>
+      <p class="tingkat-contoh">{JUDUL[tingkat]}</p>
+      <ul>
+        <li data-ciri="serang">{ALASAN.serang}</li>
+        <li data-ciri="slogan">{ALASAN.slogan}</li>
+        <li data-ciri="pujian">{ALASAN.pujian}</li>
+      </ul>
+      <div class="ingat">
+        <p><strong>{bukanBukti}</strong></p>
+        <p>{tulus}</p>
+      </div>
+    </figure>
+  </section>
+
+  <section class="batas">
+    <div>
+      <h2>Batas yang perlu Anda tahu</h2>
+      <a href="/cara-kerja">Baca cara kerja &amp; keterbatasan</a>
+    </div>
+    <ul>
+      {
+        BATAS.map(({ nama, isi }) => (
+          <li>
+            <h3>{nama}</h3>
+            <p>{isi}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="penutup">
+    <div>
+      <h2>Ada komentar yang bikin ragu?</h2>
+      <a class="tombol utama" href="/periksa">Periksa komentar</a>
+    </div>
+    <Logo ukuran={440} />
+  </section>
+</Dasar>
+
+<script>
+  import { pasangLensa } from "../skrip/lensa.ts";
+
+  const panggung = document.getElementById("panggung-sampul")!;
+  const teks = panggung.querySelector<HTMLElement>(".karangan")!;
+  const tanda = teks.querySelector("mark")!;
+  void document.fonts.ready.then(() => pasangLensa(panggung, teks, tanda));
+</script>

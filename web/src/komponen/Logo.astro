@@ -1,0 +1,17 @@
+---
+interface Props {
+  ukuran?: number;
+  /** Untuk latar gelap: kaca kuning, isi gelap. */
+  gelap?: boolean;
+}
+const { ukuran = 38, gelap = false } = Astro.props;
+const kaca = gelap ? "var(--serang)" : "var(--tinta)";
+const isi = gelap ? "var(--tinta)" : "var(--serang)";
+---
+
+<svg aria-hidden="true" width={ukuran} height={ukuran} viewBox="0 0 96 96" fill="none">
+  <path d="M62 62L85 85" stroke={kaca} stroke-width="15" stroke-linecap="round"></path>
+  <circle cx="40" cy="40" r="36" fill={kaca}></circle>
+  <path d="M17 38.5a23 23 0 0 1 46 0z" fill={isi}></path>
+  <path d="M27 50H53" stroke={isi} stroke-width="7" stroke-linecap="round"></path>
+</svg>
