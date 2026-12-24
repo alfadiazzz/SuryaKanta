@@ -94,7 +94,7 @@ test.afterEach(() => expect(galatKonsol.filter((g) => !g.includes("Failed to loa
 
 for (const { nama, teks, judul, isi, kuat } of HASIL) {
   test(`hasil ${nama}`, async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/periksa");
     await cek(page, teks);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(judul);
     await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
@@ -110,7 +110,7 @@ for (const { nama, teks, judul, isi, kuat } of HASIL) {
 }
 
 test("alasan mengutip kata yang disorot, dan lensa bergerak ke sana", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, TINGGI);
   await expect(page.locator("#teks-hasil mark")).toHaveText(["Yang kritik cuma barisan sakit hati"]);
   await expect(page.locator(".nama-alasan")).toHaveText([
@@ -127,7 +127,7 @@ test("alasan mengutip kata yang disorot, dan lensa bergerak ke sana", async ({ p
 
 for (const ulang of [1, 3, 6, 12]) {
   test(`isi lensa sama susunannya dengan teks asli, ${ulang} kali panjang`, async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/periksa");
     await cek(page, "program ini luar biasa, yang kritik cuma barisan sakit hati. ".repeat(ulang));
     const ukuran = (e: HTMLElement) => [e.offsetWidth, e.offsetHeight];
     const asli = await page.locator("#teks-hasil").evaluate(ukuran);
@@ -136,7 +136,7 @@ for (const ulang of [1, 3, 6, 12]) {
 }
 
 test("lensa tidak tertarik ke kursor yang diam", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, TINGGI);
   await page.waitForTimeout(1000);
   const tengah = (letak: { x: number; y: number; width: number; height: number } | null) => ({
@@ -151,7 +151,7 @@ test("lensa tidak tertarik ke kursor yang diam", async ({ page }) => {
 
 test("sorotan tepat pada emoji dan baris baru", async ({ page }) => {
   const teks = "👨‍👩‍👧 Program ini luar biasa!\n\nYang kritik cuma barisan sakit hati 😡\n👏";
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, teks);
   await expect(page.locator("#teks-hasil mark")).toHaveText(["Yang kritik cuma barisan sakit hati"]);
   expect(await page.locator("#teks-hasil").evaluate((e) => e.textContent)).toBe(teks);
@@ -159,7 +159,7 @@ test("sorotan tepat pada emoji dan baris baru", async ({ page }) => {
 
 test("HTML dalam komentar tampil sebagai tulisan biasa", async ({ page }) => {
   const teks = `<img src=x onerror="document.title='bocor'"> <b>program ini hebat sekali</b>`;
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, teks);
   await expect(page.locator("#teks-hasil")).toHaveText(teks);
   await expect(page.locator("#hasil img, #hasil b")).toHaveCount(0);
@@ -169,7 +169,7 @@ test("HTML dalam komentar tampil sebagai tulisan biasa", async ({ page }) => {
 test("komentar tidak masuk jaringan, URL, atau penyimpanan", async ({ page, context }) => {
   const minta: string[] = [];
   page.on("request", (r) => minta.push(`${r.method()} ${r.url()} ${r.postData() ?? ""}`));
-  await page.goto("/");
+  await page.goto("/periksa");
   await expect(periksa(page)).toBeEnabled();
   await page.waitForLoadState("networkidle");
   const sebelum = minta.length;
@@ -178,13 +178,13 @@ test("komentar tidak masuk jaringan, URL, atau penyimpanan", async ({ page, cont
   await page.waitForTimeout(300);
   expect(minta.slice(sebelum)).toEqual([]);
   expect(minta.every((m) => m.startsWith("GET http://localhost:4401/"))).toBe(true);
-  expect(page.url()).toBe("http://localhost:4401/");
+  expect(page.url()).toBe("http://localhost:4401/periksa");
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
   expect(await context.cookies()).toEqual([]);
 });
 
 test("kolom kosong", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, "  \n ");
   await expect(page.getByRole("alert")).toContainText("masih kosong");
   await expect(kolom(page)).toBeFocused();
@@ -194,7 +194,7 @@ test("kolom kosong", async ({ page }) => {
 
 test("lebih dari 1.000 karakter tidak dipotong", async ({ page }) => {
   const teks = "program ".repeat(128);
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, teks);
   await expect(page.locator("#jumlah")).toHaveText("1.024 dari 1.000 karakter, kelebihan 24");
   await expect(page.getByRole("alert")).toContainText("kelebihan 24 karakter");
@@ -205,7 +205,7 @@ test("lebih dari 1.000 karakter tidak dipotong", async ({ page }) => {
 
 test("komentar terpanjang tetap rapi", async ({ page }) => {
   const teks = `${"x".repeat(180)} ${"yang kritik cuma barisan sakit hati, program ini luar biasa hebat ".repeat(12)}`;
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, teks.slice(0, 1000));
   await expect(page.locator("#hasil")).toBeVisible();
   await tidakGeserKeSamping(page);
@@ -218,7 +218,7 @@ test("tekan Periksa saat model masih dimuat", async ({ page }) => {
     await tahan;
     await r.continue();
   });
-  await page.goto("/");
+  await page.goto("/periksa");
   const tombol = page.getByRole("button", { name: "Menyiapkan…" });
   await kolom(page).fill(TINGGI);
   await tombol.click();
@@ -233,7 +233,7 @@ for (const [nama, jawaban] of [
 ] as const) {
   test(`model ${nama}, lalu coba lagi`, async ({ page }) => {
     await page.route("**/model.json", (r) => r.fulfill(jawaban));
-    await page.goto("/");
+    await page.goto("/periksa");
     await kolom(page).fill(TINGGI);
     await expect(page.getByRole("alert")).toContainText("gagal dimuat");
     await aksesibel(page);
@@ -247,7 +247,7 @@ for (const [nama, jawaban] of [
 }
 
 test("hasil lama hilang saat teks diubah atau diganti", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, TINGGI);
   await page.getByRole("button", { name: "Ubah teks" }).click();
   await expect(page.locator("#hasil")).toBeHidden();
@@ -260,13 +260,13 @@ test("hasil lama hilang saat teks diubah atau diganti", async ({ page }) => {
 });
 
 test("contoh karangan langsung diperiksa", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await page.getByRole("button", { name: TINGGI }).click();
   await expect(page.locator("#judul-hasil")).toHaveText("Kemiripan tinggi");
 });
 
 test("alur utama dengan keyboard saja", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/periksa");
   await expect(periksa(page)).toBeEnabled();
   const tekanSampai = async (nama: string) => {
     for (let i = 0; i < 25; i++) {
@@ -296,7 +296,7 @@ test("alur utama dengan keyboard saja", async ({ page }) => {
 
 test("gerakan mati saat pengguna memintanya", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/periksa");
   await cek(page, TINGGI);
   const lama = await page
     .locator("#panggung-komentar .lensa")
@@ -307,18 +307,39 @@ test("gerakan mati saat pengguna memintanya", async ({ page }) => {
 test.describe("tanpa JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("ada penjelasannya", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/periksa");
     await expect(page.locator("noscript .galat")).toBeVisible();
     await expect(periksa(page)).toBeDisabled();
   });
 });
 
-test("halaman awal bersih dan muat di layar", async ({ page }) => {
+test("halaman awal muat di layar dan mengantar ke pemeriksa", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#panggung-judul .lensa")).toBeVisible();
+  await expect(page.locator("#panggung-sampul .lensa")).toBeVisible();
   await tidakGeserKeSamping(page);
   await aksesibel(page);
   await expect(page.getByText("Versi percobaan")).toBeVisible();
+  await expect(page.getByText("Kemiripan tinggi")).toBeVisible();
+
+  // Pada desain awal versi HP ikon penutup pernah menimpa tombolnya.
+  const tombol = (await page.locator(".penutup .tombol").boundingBox())!;
+  const ikon = (await page.locator(".penutup svg").boundingBox())!;
+  expect(ikon.x >= tombol.x + tombol.width || ikon.y >= tombol.y + tombol.height).toBe(true);
+
+  await page.getByRole("link", { name: "Periksa komentar" }).first().click();
+  await expect(kolom(page)).toBeVisible();
+});
+
+test("contoh di halaman awal mengikuti mode eksperimen", async ({ page }) => {
+  await page.goto("http://localhost:4402/");
+  await expect(page.getByText("Kemiripan sedang")).toBeVisible();
+  await expect(page.getByText("Kemiripan tinggi")).toHaveCount(0);
+});
+
+test("halaman pemeriksa muat di layar", async ({ page }) => {
+  await page.goto("/periksa");
+  await tidakGeserKeSamping(page);
+  await aksesibel(page);
 });
 
 for (const [nama, alamat] of [

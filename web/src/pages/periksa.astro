@@ -1,0 +1,86 @@
+---
+import { MAKS_KARAKTER } from "suryakanta-mesin";
+import Dasar from "../komponen/Dasar.astro";
+import "../gaya/lensa.css";
+import "../gaya/pemeriksa.css";
+import { CEK_SENDIRI, CONTOH } from "../lib/teks.ts";
+
+const maks = MAKS_KARAKTER.toLocaleString("id-ID");
+---
+
+<Dasar
+  judul="Periksa komentar | Suryakanta"
+  deskripsi="Tempel satu komentar dan lihat seberapa mirip dengan pola buzzer pemerintah, beserta alasannya."
+  tautan={{ href: "/cara-kerja", panjang: "Cara kerja & keterbatasan", pendek: "Cara kerja" }}
+>
+  <div id="tulis">
+    <section class="pembuka">
+      <h1>Periksa komentar</h1>
+    </section>
+
+    <section class="panel">
+      <label for="komentar">Tempel satu komentar</label>
+      <p id="petunjuk" class="petunjuk">
+        Lihat seberapa mirip dengan pola buzzer pemerintah, beserta alasannya.
+      </p>
+      {/* Tanpa atribut name dan tanpa form, supaya isinya tidak pernah masuk URL. */}
+      <textarea
+        id="komentar"
+        rows="4"
+        autocomplete="off"
+        spellcheck="false"
+        data-gramm="false"
+        aria-describedby="petunjuk jumlah"
+      ></textarea>
+      <p id="galat" class="galat" role="alert"></p>
+      <button type="button" id="coba-lagi" class="tombol garis" hidden>Coba muat lagi</button>
+      <noscript>
+        <p class="galat">Pemeriksa ini membutuhkan JavaScript. Nyalakan JavaScript di browser, lalu muat ulang halaman.</p>
+      </noscript>
+      <div class="bawah">
+        <p id="jumlah" data-maks={MAKS_KARAKTER}>0 dari {maks} karakter</p>
+        <button type="button" id="periksa" class="tombol utama" disabled>Periksa</button>
+      </div>
+    </section>
+
+    <p class="privasi">Komentar diperiksa di browser ini. Tidak dikirim dan tidak disimpan.</p>
+
+    <section class="contoh">
+      <h2>Belum punya komentar? Coba contoh karangan ini.</h2>
+      <ul>
+        {CONTOH.map((teks) => <li><button type="button" class="pilih-contoh" disabled>{teks}</button></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <div id="hasil" hidden>
+    <section class="temuan">
+      <h1 id="judul-hasil" tabindex="-1"></h1>
+      <p id="penjelasan" class="penjelasan"></p>
+      <h2 class="tersembunyi">Komentar yang diperiksa</h2>
+      <div class="panggung" id="panggung-komentar">
+        <p id="teks-hasil" class="teks-hasil" translate="no"></p>
+      </div>
+      <button type="button" id="saklar-lensa" class="saklar" hidden>Sembunyikan lensa</button>
+      <div id="bagian-alasan">
+        <h2 class="tersembunyi">Alasannya</h2>
+        <ul id="alasan" class="alasan"></ul>
+      </div>
+      <div class="tindakan">
+        <button type="button" id="baru" class="tombol utama">Periksa komentar lain</button>
+        <button type="button" id="ubah" class="tombol garis">Ubah teks</button>
+      </div>
+    </section>
+    <section class="pita" id="pita">
+      <p class="pesan"><strong id="pesan-utama"></strong> <span id="pesan-lanjut"></span></p>
+      <div>
+        <h2>Cek sendiri</h2>
+        <ul>{CEK_SENDIRI.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </section>
+  </div>
+</Dasar>
+
+<script>
+  import "../skrip/pemeriksa.ts";
+</script>

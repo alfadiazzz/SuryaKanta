@@ -1,0 +1,323 @@
+main h2 {
+  font-size: clamp(2.1111rem, 1.5467rem + 2.83vw, 3.5556rem);
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+}
+
+main h3 {
+  font-size: clamp(1.2222rem, 1.1378rem + 0.44vw, 1.4444rem);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+main ul {
+  padding: 0;
+  list-style: none;
+}
+
+main p,
+main a {
+  font-weight: 500;
+}
+
+/* Pembuka */
+
+.sampul {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 50px 60px;
+  padding: clamp(20px, 2.8vw, 36px) var(--tepi) clamp(110px, 12vw, 160px);
+  overflow: clip;
+}
+
+.sampul h1 {
+  grid-column: 1 / -1;
+  max-width: 9.5em;
+  font-size: clamp(3rem, 1.6533rem + 6.74vw, 6.4444rem);
+  letter-spacing: -0.05em;
+  line-height: 0.97;
+  text-wrap: initial;
+}
+
+.ajakan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.ringkas {
+  font-size: 1.1667rem;
+  line-height: 1.45;
+}
+
+.pribadi {
+  max-width: 330px;
+  color: var(--redup);
+  font-size: 0.8889rem;
+  line-height: 1.45;
+}
+
+.sampul .panggung {
+  --r: clamp(82px, 2.7289rem + 9.13vw, 166px);
+  align-self: start;
+  margin-top: 28px;
+}
+
+.sampul .lensa {
+  --perbesar: 1.35;
+}
+
+.karangan {
+  color: var(--redup);
+  font: 700 clamp(1.6111rem, 1.1111rem + 2.5vw, 2.8889rem)/1.36 var(--judul);
+  letter-spacing: -0.035em;
+}
+
+.lensa-salinan.karangan {
+  color: var(--tinta);
+}
+
+.rapat {
+  white-space: nowrap;
+}
+
+/* Sorotannya baru terlihat lewat kaca. Tanpa JavaScript kacanya tidak ada, jadi langsung tampil. */
+@media (scripting: enabled) {
+  .karangan:not(.lensa-salinan) mark {
+    background: none;
+  }
+}
+
+/* Tiga pola */
+
+.pola {
+  padding: clamp(56px, 8.75vw, 112px) var(--tepi) clamp(64px, 9.4vw, 120px);
+  border-radius: clamp(28px, 3.8vw, 48px) clamp(28px, 3.8vw, 48px) 0 0;
+  background: var(--putih);
+}
+
+.baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 14px clamp(32px, 5vw, 64px);
+}
+
+.kepala-pola {
+  align-items: end;
+  margin-bottom: clamp(48px, 5.6vw, 72px);
+}
+
+.pola li + li {
+  margin-top: clamp(44px, 4.7vw, 60px);
+}
+
+.pola h3 {
+  margin-bottom: 6px;
+}
+
+.kutipan-pola {
+  font: 700 clamp(1.7778rem, 1.1733rem + 3.04vw, 3.3333rem)/1.15 var(--judul);
+  letter-spacing: -0.045em;
+}
+
+.kutipan-pola mark {
+  display: inline-block;
+  margin: 0;
+  padding: 1px clamp(6px, 0.8vw, 10px) 4px;
+  border-radius: clamp(6px, 0.8vw, 10px);
+}
+
+/* Contoh hasil */
+
+.bukti {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 680px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 56px;
+  padding: clamp(64px, 9.4vw, 120px) var(--tepi);
+}
+
+.bukti h2 + p {
+  max-width: 360px;
+  margin-top: clamp(16px, 1.9vw, 24px);
+}
+
+.bukti figure {
+  margin: 0;
+  padding: clamp(20px, 3.1vw, 40px) clamp(20px, 3.1vw, 40px) 0;
+  border-radius: clamp(24px, 2.8vw, 36px);
+  overflow: hidden;
+  background: var(--putih);
+}
+
+.bukti figcaption {
+  color: var(--redup);
+  font-size: 0.8889rem;
+  font-weight: 500;
+}
+
+.komentar-contoh {
+  margin-top: clamp(16px, 1.9vw, 24px);
+  font: 700 clamp(1.2222rem, 1.0044rem + 1.09vw, 1.7778rem)/1.42 var(--judul);
+  letter-spacing: -0.035em;
+}
+
+.komentar-contoh mark {
+  margin: 0;
+  padding: 1px 6px 2px;
+  border-radius: 6px;
+}
+
+.tingkat-contoh {
+  margin: clamp(20px, 2.2vw, 28px) 0 14px;
+  font: 700 clamp(1.7778rem, 1.6444rem + 0.65vw, 2.1111rem)/1.1 var(--judul);
+  letter-spacing: -0.04em;
+}
+
+.bukti li {
+  position: relative;
+  padding-left: 36px;
+  font-weight: 500;
+}
+
+.bukti li + li {
+  margin-top: 14px;
+}
+
+.bukti li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.bukti li[data-ciri="serang"]::before {
+  background: var(--serang);
+}
+
+.bukti li[data-ciri="slogan"]::before {
+  background: var(--slogan);
+}
+
+.bukti li[data-ciri="pujian"]::before {
+  border: 2px dashed var(--tinta);
+}
+
+.ingat {
+  margin: clamp(22px, 2.8vw, 36px) calc(clamp(20px, 3.1vw, 40px) * -1) 0;
+  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 3.1vw, 40px) clamp(22px, 2.4vw, 30px);
+  background: var(--laut);
+  color: var(--putih);
+}
+
+.ingat strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 clamp(1.2222rem, 1.1378rem + 0.44vw, 1.4444rem)/1.18 var(--judul);
+  letter-spacing: -0.02em;
+}
+
+/* Batas */
+
+.batas {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 700px);
+  justify-content: space-between;
+  gap: 36px 56px;
+  padding: clamp(60px, 8.75vw, 112px) var(--tepi) clamp(64px, 9.4vw, 120px);
+  background: var(--laut);
+  color: var(--putih);
+}
+
+.batas :focus-visible {
+  outline-color: var(--putih);
+}
+
+.batas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: clamp(8px, 1.2vw, 16px);
+}
+
+.batas ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(30px, 4vw, 52px) 40px;
+}
+
+.batas h3 {
+  margin-bottom: 8px;
+}
+
+/* Penutup */
+
+.penutup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 40px var(--tepi);
+}
+
+.penutup h2 {
+  max-width: 9em;
+  margin-bottom: clamp(26px, 3.1vw, 40px);
+  font-size: clamp(3rem, 2.3467rem + 3.26vw, 4.6667rem);
+  line-height: 0.98;
+}
+
+.penutup svg {
+  flex: none;
+  width: clamp(190px, 34.4vw, 440px);
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .sampul,
+  .baris,
+  .bukti,
+  .batas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sampul {
+    gap: 22px;
+  }
+
+  .ajakan {
+    max-width: 32em;
+    gap: 22px;
+  }
+
+  .ringkas {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .sampul .panggung {
+    margin-top: clamp(44px, 9vw, 72px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ajakan .tombol {
+    width: 100%;
+  }
+
+  .penutup {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 64px 36px;
+  }
+
+  .penutup svg {
+    align-self: flex-end;
+  }
+}

@@ -39,7 +39,7 @@ const { judul, deskripsi, tautan } = Astro.props;
       )
     }
     <div class="kepala">
-      <a class="nama" href="/" aria-label="Suryakanta, halaman pemeriksa">
+      <a class="nama" href="/" aria-label="Suryakanta, halaman awal">
         <Logo />
         Suryakanta
       </a>
@@ -54,7 +54,17 @@ const { judul, deskripsi, tautan } = Astro.props;
       <slot />
     </main>
     <footer class="kaki">
-      Proyek independen. Tidak terkait dengan pemerintah atau platform lain bernama Suryakanta.
+      <div>
+        <a class="nama" href="/" aria-label="Suryakanta, halaman awal">
+          <Logo gelap />
+          Suryakanta
+        </a>
+        <p>Suryakanta berarti kaca pembesar.</p>
+      </div>
+      <div>
+        <a class="pindah" href={tautan.href}>{tautan.panjang}</a>
+        <p>Proyek independen. Tidak terkait dengan pemerintah atau platform lain bernama Suryakanta.</p>
+      </div>
     </footer>
   </body>
 </html>

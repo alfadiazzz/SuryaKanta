@@ -2,13 +2,15 @@
   --kabut: #dfe6ea;
   --tinta: #13212b;
   --laut: #17384c;
+  --redup: #4d606d;
   --putih: #ffffff;
   --serang: #ffd23f;
   --slogan: #8cc7f0;
   --galat: #8a2c12;
   --judul: "Funnel Display Variable", Verdana, sans-serif;
   --isi: "Funnel Sans Variable", Verdana, sans-serif;
-  --tepi: clamp(20px, 5.6vw, 72px);
+  /* Di layar lebar latar tetap penuh, isinya berhenti di 1.296px. */
+  --tepi: max(clamp(20px, 5.6vw, 72px), 50vw - 648px);
   --lengkung: clamp(22px, 2.8vw, 36px);
 }
 
@@ -30,8 +32,7 @@ html {
 }
 
 body {
-  margin: 0 auto;
-  max-width: 1440px;
+  margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -138,8 +139,8 @@ a {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font: 700 clamp(1.3rem, 2vw, 1.55rem)/1 var(--judul);
-  letter-spacing: -0.03em;
+  font: 700 1.5556rem/1 var(--judul);
+  letter-spacing: -0.045em;
   text-decoration: none;
 }
 
@@ -173,7 +174,60 @@ a {
   }
 }
 
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 32px;
+  border: 2px solid var(--tinta);
+  border-radius: 30px;
+  background: none;
+  font: 700 1.125rem/1.2 var(--judul);
+  text-decoration: none;
+}
+
+.tombol.utama {
+  background: var(--tinta);
+  color: var(--putih);
+}
+
+.tombol.garis:hover {
+  background: var(--putih);
+}
+
+.tombol.utama:hover {
+  background: var(--laut);
+}
+
 .kaki {
-  padding: 28px var(--tepi) 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: start;
+  gap: 22px clamp(32px, 6vw, 80px);
+  padding: clamp(36px, 3.75vw, 48px) var(--tepi) clamp(40px, 4.1vw, 52px);
+  background: var(--tinta);
+  color: var(--putih);
+  font-size: 0.8889rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.kaki :focus-visible {
+  outline-color: var(--putih);
+}
+
+.kaki p {
+  margin-top: 12px;
+}
+
+.kaki .pindah {
+  margin: 0;
   font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .kaki {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

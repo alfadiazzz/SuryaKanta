@@ -1,6 +1,6 @@
 # Website Suryakanta
 
-Dua halaman statis dengan Astro: pemeriksa (`/`) dan cara kerja (`/cara-kerja`). Pemeriksaan sepenuhnya memakai `mesin/`. Ukuran desain ada di [DESAIN.md](DESAIN.md).
+Tiga halaman statis dengan Astro: halaman awal (`/`), pemeriksa (`/periksa`), dan cara kerja (`/cara-kerja`). Pemeriksaan sepenuhnya memakai `mesin/`. Ukuran desain ada di [DESAIN.md](DESAIN.md).
 
 ```
 npm ci
@@ -12,7 +12,7 @@ npm run test:browser   # sekali saja sebelumnya: npx playwright install chromium
 
 ## Model dan hasil uji
 
-Keduanya dibaca saat build dari `ml/ekspor/`. Selama `model.json` belum ada, dipakai model karangan dari `mesin/tes/contoh/`, dan kedua halaman menampilkan "Versi percobaan".
+Keduanya dibaca saat build dari `ml/ekspor/`. Selama `model.json` belum ada, dipakai model karangan dari `mesin/tes/contoh/`, dan semua halaman menampilkan "Versi percobaan".
 
 Build di Vercel sengaja gagal sampai `model.json` dan `ringkasan-hasil.json` yang asli ada. Tes selalu memakai berkas karangan.
 
@@ -25,7 +25,7 @@ Build di Vercel sengaja gagal sampai `model.json` dan `ringkasan-hasil.json` yan
 
 ## Mengganti logo
 
-Ganti `src/komponen/Logo.astro` dan `public/favicon.svg`.
+Ganti `src/komponen/Logo.astro` dan `public/favicon.svg`. Tulisan "Suryakanta" di sampingnya memakai huruf judul biasa.
 
 ## Menyiapkan Vercel
 

@@ -223,10 +223,4 @@ for (const contoh of document.querySelectorAll<HTMLButtonElement>(".pilih-contoh
 tombol.disabled = false;
 hitung();
 
-const tagline = document.querySelector<HTMLElement>(".tagline")!;
-const akhir = document.createElement("span");
-akhir.textContent = "percaya.";
-tagline.replaceChildren(tagline.textContent.trim().replace(/percaya\.$/, ""), akhir);
-void document.fonts.ready.then(() => pasangLensa(ambil("panggung-judul"), tagline, akhir));
-
 void siapkanModel();
