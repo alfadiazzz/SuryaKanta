@@ -84,10 +84,11 @@ def bersihkan(teks, akun=None):
         if akun is not None:
             teks = akun.sub(" ", teks)
         teks = _DERET_ANGKA.sub(lambda m: " " if _nomor_pribadi(m.group()) else m.group(), teks)
+        # Spasi dirapikan di dalam putaran, karena bisa memunculkan pola baru ("@  nama").
+        teks = re.sub(r"[ \t\u00a0]+", " ", teks)
+        teks = re.sub(r" ?\n\s*", "\n", teks).strip()
         if teks == lama:
-            break
-    teks = re.sub(r"[ \t\u00a0]+", " ", teks)
-    return re.sub(r" ?\n\s*", "\n", teks).strip()
+            return teks
 
 
 def jumlah_kata(teks):

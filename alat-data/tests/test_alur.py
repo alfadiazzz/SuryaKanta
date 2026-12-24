@@ -157,3 +157,13 @@ def test_xlsx(tmp_path, capsys):
     assert "kosong: 1" in capsys.readouterr().out
     hasil = berkas.baca_csv(tmp_path / "data" / "bersih" / "a.csv")
     assert [b["teks"] for b in hasil] == [f"{teks[0]} & lagi", teks[1]]
+
+
+def test_calon_ditambah_jika_banyak_yang_kembar():
+    lama = [{"id": "l", "isu": "z", "sumber": "x", "teks": karang(1, 9)[0], "asal": "acak"}]
+    kembar_lama = [
+        {"id": f"k{i}", "isu": "a", "sumber": "x", "teks": lama[0]["teks"] + "!" * i} for i in range(50)
+    ]
+    unik = [{"id": f"u{i}", "isu": "a", "sumber": "x", "teks": t} for i, t in enumerate(karang(5, 8))]
+    hasil = sampel.sampel_acak(lama, kembar_lama + unik, 5, 1)
+    assert {b["id"] for b in hasil[1:]} == {b["id"] for b in unik}
