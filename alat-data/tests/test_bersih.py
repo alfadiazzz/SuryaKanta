@@ -1,5 +1,8 @@
 """Semua teks di sini karangan."""
 
+import sys
+from pathlib import Path
+
 import pytest
 
 import bersih
@@ -20,6 +23,7 @@ import bersih
         ("hubungi (021) 5550-1234 segera", "hubungi segera"),
         ("wa 81200001111 ya", "wa ya"),
         ("nik 3174000000000001 saya", "nik saya"),
+        ("RT @orang_1: program ini bagus", "program ini bagus"),
         ("A &amp; B", "A & B"),
         ("081\u200b200001111 nomor", "nomor"),
     ],
@@ -64,3 +68,15 @@ def test_nama_akun_khas_dihapus_kata_biasa_tidak():
 def test_jumlah_kata():
     assert bersih.jumlah_kata("Bagus!!! 👍 #LanjutkanTerus ya...") == 3
     assert bersih.jumlah_kata("👍👍") == 0
+    assert bersih.jumlah_kata("anak-anak 𝗵𝗲𝗯𝗮𝘁 программа ## #___") == 3
+
+
+def test_jumlah_kata_sama_dengan_ml():
+    ml = Path(__file__).resolve().parents[2] / "ml"
+    sys.path.insert(0, str(ml))
+    try:
+        from suryakanta_ml import contoh_uji, praproses
+    finally:
+        sys.path.remove(str(ml))
+    for teks in contoh_uji.teks_contoh():
+        assert bersih.jumlah_kata(teks) == len(praproses.kata(teks)), repr(teks[:60])

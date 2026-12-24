@@ -3,7 +3,7 @@
 Halaman pelabelan yang jalan di laptop sendiri. Tidak butuh internet, akun, atau pemasangan paket; cukup Python 3.10 ke atas.
 
 ```
-python alat-label/label.py
+python3 alat-label/label.py
 ```
 
 Browser terbuka otomatis. Tekan Ctrl+C di terminal untuk berhenti. Label tersimpan ke `data/label.csv` setiap kali Enter ditekan.

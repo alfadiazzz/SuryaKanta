@@ -47,7 +47,7 @@ def buat_id(isu, teks):
 
 def main(argv=None, folder_data=berkas.FOLDER_DATA):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("berkas", type=Path, help="berkas CSV mentah")
+    p.add_argument("berkas", type=Path, help="berkas mentah, CSV atau XLSX")
     p.add_argument("--lihat-kolom", action="store_true", help="hanya tampilkan nama kolom")
     p.add_argument("--isu", help="nama singkat isu, misalnya mbg")
     p.add_argument("--sumber", help="nama dataset atau API")
@@ -57,7 +57,10 @@ def main(argv=None, folder_data=berkas.FOLDER_DATA):
     a = p.parse_args(argv)
 
     try:
-        baris = berkas.baca_csv(a.berkas, a.pemisah)
+        if a.berkas.suffix.lower() == ".xlsx":
+            baris = berkas.baca_xlsx(a.berkas)
+        else:
+            baris = berkas.baca_csv(a.berkas, a.pemisah)
     except FileNotFoundError:
         sys.exit(f"Berkas tidak ditemukan: {a.berkas}")
     except UnicodeDecodeError:
@@ -65,6 +68,8 @@ def main(argv=None, folder_data=berkas.FOLDER_DATA):
     if not baris:
         sys.exit("Berkas tidak berisi baris data.")
     kolom = [k for k in baris[0] if k is not None]
+    if len(kolom) == 1 and (lain := re.search(r"[;\t|,]", kolom[0])):
+        sys.exit(f"Kolom tidak terpisah. Coba tambahkan --pemisah {lain.group()!r}.")
     if a.lihat_kolom:
         print("Kolom:", ", ".join(kolom))
         print("Jumlah baris:", len(baris))

@@ -1,2 +1,3 @@
-// muatModel dan periksa ditambahkan setelah format model dari ml/ tersedia.
 export * from "./kontrak.ts";
+export { type Model, muatModel } from "./model.ts";
+export { periksa } from "./periksa.ts";
