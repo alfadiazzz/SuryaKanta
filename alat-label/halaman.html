@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alat label Suryakanta</title>
+<link rel="stylesheet" href="/gaya.css">
+</head>
+<body>
+<header>
+  <label>Putaran
+    <select id="putaran">
+      <option value="uji">Uji coba (100)</option>
+      <option value="1">1 (semua)</option>
+      <option value="2">2 (300 ulang)</option>
+    </select>
+  </label>
+  <span id="kemajuan"></span>
+  <a href="/panduan" target="_blank" rel="noopener">Panduan label</a>
+</header>
+<main>
+  <p id="pesan" role="status"></p>
+  <section id="kartu" hidden>
+    <p class="keterangan">Isu: <strong id="isu"></strong> · <span id="urutan"></span> · <span id="status"></span></p>
+    <blockquote id="teks"></blockquote>
+    <div class="baris" role="group" aria-label="Arah">
+      <button type="button" data-arah="pro"><kbd>1</kbd> Pro</button>
+      <button type="button" data-arah="kontra"><kbd>2</kbd> Kontra</button>
+      <button type="button" data-arah="netral"><kbd>3</kbd> Netral / tidak jelas</button>
+    </div>
+    <div class="baris" role="group" aria-label="Ciri">
+      <button type="button" data-ciri="serang"><kbd>A</kbd> Serang pengkritik: <b></b></button>
+      <button type="button" data-ciri="slogan"><kbd>S</kbd> Slogan/ajakan: <b></b></button>
+      <button type="button" data-ciri="pujian"><kbd>D</kbd> Pujian tanpa contoh: <b></b></button>
+    </div>
+    <div class="baris">
+      <button type="button" id="lewati"><kbd>L</kbd> Lewati: <b></b></button>
+    </div>
+    <div class="baris">
+      <button type="button" id="mundur"><kbd>←</kbd> Sebelumnya</button>
+      <button type="button" id="simpan"><kbd>Enter</kbd> Simpan dan lanjut</button>
+      <button type="button" id="maju"><kbd>→</kbd> Berikutnya</button>
+      <button type="button" id="batal"><kbd>Esc</kbd> Batalkan perubahan</button>
+    </div>
+  </section>
+</main>
+<script src="/label.js"></script>
+</body>
+</html>
