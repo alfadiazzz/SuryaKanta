@@ -2,6 +2,8 @@
 
 Diperiksa 25 Desember 2026. Empat isu dipakai atas keputusan Syahrial: MBG, IKN, efisiensi anggaran, dan Koperasi Desa Merah Putih.
 
+Isu uji: MBG. Komentarnya tidak dipakai untuk uji coba label maupun melatih model.
+
 **Berlaku untuk semua sumber:** lisensi dataset diberikan oleh pengunggah, bukan oleh penulis komentar. Tidak ada bukti bahwa penulis komentar memberi izin. Karena itu teks komentar tidak diterbitkan, nama akun dihapus, dan data tidak dipakai untuk mencari atau menilai penulisnya.
 
 | Isu | Sumber | Lisensi yang tertulis | Catatan |
