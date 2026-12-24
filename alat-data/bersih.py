@@ -2,6 +2,7 @@
 
 import html
 import re
+import unicodedata
 
 MIN_KATA = 5
 MAKS_KARAKTER = 1000
@@ -18,7 +19,8 @@ _TAUTAN = re.compile(
 _MENTION = re.compile(r"[@＠]\s?[\w.\-]+")
 _DERET_ANGKA = re.compile(r"(?<!\w)\(?\+?\d(?:[ \t().\-]*\d){7,}(?!\w)")
 _UANG = re.compile(r"\d{1,3}(?:[.,]\d{3})+")
-_KATA = re.compile(r"#?\w+")
+_TERUSAN = re.compile(r"\s*RT\s+[@＠][\w.]+\s*:?\s*")
+_KATA = re.compile(r"#[a-z0-9_]+|[a-z0-9]+")
 
 
 def _nomor_pribadi(potongan):
@@ -72,6 +74,8 @@ def bersihkan(teks, akun=None):
     """Menghapus data pribadi. Tagar, emoji, huruf besar, dan tanda baca dipertahankan."""
     teks = html.unescape(teks).replace("\r\n", "\n").replace("\r", "\n")
     teks = _TAK_TERLIHAT.sub("", teks)
+    if terusan := _TERUSAN.match(teks):
+        teks = teks[terusan.end() :]
     while True:
         lama = teks
         teks = _EMAIL.sub(" ", teks)
@@ -87,8 +91,10 @@ def bersihkan(teks, akun=None):
 
 
 def jumlah_kata(teks):
-    """Satu tagar dihitung satu kata; emoji dan tanda baca tidak dihitung.
+    """Menghitung kata dengan aturan yang sama seperti ml/PRAPROSES.md bagian 1 dan 2.
 
-    Aturan sementara. Samakan dengan ml/PRAPROSES.md setelah berkas itu ada.
+    Huruf berulang tidak diringkas, karena tidak mengubah jumlah kata.
     """
-    return len(_KATA.findall(teks))
+    teks = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFKD", teks))
+    teks = re.sub("[A-Z]", lambda m: m.group().lower(), teks)
+    return sum(1 for k in _KATA.findall(teks) if k.strip("#_"))

@@ -2,22 +2,23 @@
 
 Skrip untuk menyiapkan `data/komentar.csv`. Dijalankan di laptop, cukup dengan Python 3.10 ke atas. Isi komentar tidak pernah ditampilkan di terminal.
 
-1. Simpan berkas mentah di `data/mentah/`, lalu lihat nama kolomnya:
+1. Simpan berkas mentah (CSV atau XLSX) di `data/mentah/`, lalu lihat nama kolomnya:
    ```
-   python alat-data/impor.py data/mentah/mbg.csv --lihat-kolom
+   python3 alat-data/impor.py data/mentah/mbg.csv --lihat-kolom
    ```
 2. Impor dan bersihkan. Ulangi untuk tiap isu:
    ```
-   python alat-data/impor.py data/mentah/mbg.csv --isu mbg --sumber "nama dataset" --kolom-teks NAMA_KOLOM --kolom-akun NAMA_KOLOM
+   python3 alat-data/impor.py data/mentah/mbg.csv --isu mbg --sumber "nama dataset" --kolom-teks NAMA_KOLOM --kolom-akun NAMA_KOLOM
    ```
+   Tambahkan `--pemisah ';'` jika kolomnya dipisah titik koma.
 3. Isi `isu_uji` di `pengaturan.json` setelah dipilih Syahrial.
 4. Ambil sampel, 450 per isu:
    ```
-   python alat-data/sampel.py
+   python3 alat-data/sampel.py
    ```
 5. Periksa, lalu baca `data/periksa-100.txt`:
    ```
-   python alat-data/periksa.py
+   python3 alat-data/periksa.py
    ```
 
 Menambah komentar acak dari satu isu: `sampel.py --isu mbg --jumlah 600`. Menambah lewat kata kunci: `sampel.py --isu mbg --kata-kunci "kata satu" "kata dua" --jumlah 50`. Baris yang sudah ada tidak pernah diubah atau dibuang.

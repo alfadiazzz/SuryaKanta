@@ -2,6 +2,7 @@
 
 import csv
 import random
+import zipfile
 
 import pytest
 
@@ -124,3 +125,35 @@ def test_periksa(tmp_path, capsys):
     keluar = capsys.readouterr().out
     assert f"{baris[0]['id']}: mention" in keluar
     assert "@orang" not in keluar
+
+
+def test_pemisah_salah_diberi_tahu(tmp_path):
+    mentah = tmp_path / "m.csv"
+    mentah.write_text("id;teks\n1;program ini, bagus\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="--pemisah ';'"):
+        impor.main([str(mentah), "--lihat-kolom"])
+
+
+def test_xlsx(tmp_path, capsys):
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    teks = karang(2, 5)
+    with zipfile.ZipFile(tmp_path / "m.xlsx", "w") as z:
+        z.writestr(
+            "xl/sharedStrings.xml",
+            f"<sst {ns}><si><t>text</t></si><si><t>label</t></si>"
+            f"<si><r><t>{teks[0]}</t></r><r><t> &amp; lagi</t></r></si></sst>",
+        )
+        z.writestr(
+            "xl/worksheets/sheet1.xml",
+            f'<worksheet {ns}><sheetData><row><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row>'
+            '<row><c r="A2" t="s"><v>2</v></c><c r="B2"><v>1</v></c></row>'
+            f'<row><c r="A3" t="inlineStr"><is><t>{teks[1]}</t></is></c></row>'
+            '<row><c r="B4"><v>0</v></c></row></sheetData></worksheet>',
+        )
+    impor.main(
+        [str(tmp_path / "m.xlsx"), "--isu", "a", "--sumber", "karangan", "--kolom-teks", "text"],
+        folder_data=tmp_path / "data",
+    )
+    assert "kosong: 1" in capsys.readouterr().out
+    hasil = berkas.baca_csv(tmp_path / "data" / "bersih" / "a.csv")
+    assert [b["teks"] for b in hasil] == [f"{teks[0]} & lagi", teks[1]]
