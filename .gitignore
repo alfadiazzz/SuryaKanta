@@ -1,0 +1,27 @@
+# Komentar asli dan label tidak boleh masuk git (repo ini publik)
+/data/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.jsonl
+*.ndjson
+*.db
+*.sqlite
+*.zip
+
+# Rahasia
+.env
+.env.*
+kaggle.json
+
+node_modules/
+dist/
+.astro/
+.vercel/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.DS_Store
